@@ -84,7 +84,7 @@ Cons:
 <img width="1039" alt="image" src="https://github.com/user-attachments/assets/9cd6b96f-952d-4f1a-8176-6a83a89a67ac" />
 
 **Finalised algorithm**
-<img width="1039" alt="image" src="https://github.com/user-attachments/assets/8c52f51c-d6e0-46ee-9653-1f62f29d6664" />
+
 
 ```mermaid
 flowchart TD
