@@ -1,5 +1,7 @@
+# Filtering criteria
 <img width="1311" alt="image" src="https://github.com/user-attachments/assets/c723ca04-786a-4288-8fe2-fc5d2f68a5f3" />
-#### GCP Solutions
+
+# GCP Solutions
 1. **Cloud SQL for PostgreSQL**
 * Good performance for writes
 * Good performance for reads
@@ -25,7 +27,7 @@
   
 Considering basic filtering criteria AlloyDB seems to be the winner
 
-# Hosting options on GCP
+### Hosting options on GCP
 
 1. TimescaleDB (PostgreSQL extension for timeseries data)
 2. CockroachDB
