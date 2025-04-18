@@ -1,8 +1,10 @@
-```
-The Hot or Not algorithm classifies content performance by comparing metrics across sequential time windows. It identifies temporal acceleration or deceleration in content engagement.
+The Hot or Not algorithm classifies content performance by comparing metrics across sequential time windows. It compares temporal engagement scores over two windows - the reference window (1 day) and the current window (5 minutes) to determine if the video is doing relatively better or worse than what it was doing in the past.
 
 
 For a given time point t and windows of size x and y:
+We have 
+t -> current time
+x, y -> timestamps in the past with t > x > y
 
 1. Compare performance metrics between two sequential time windows:
    - Window 1: [t-x-y, t-x]
@@ -13,10 +15,10 @@ For a given time point t and windows of size x and y:
    - Otherwise: Content is classified as "Not Hot"
 
 
-The algorithm evaluates critical engagement metrics including:
+The engagement score is calculated by an algorithm which relies on:
 - Like CTR differentials (absolute and relative)
 - Watch percentage differentials (absolute and relative)
-```
+
 
 ```mermaid
 flowchart TD
