@@ -27,7 +27,7 @@
   
 Considering basic filtering criteria AlloyDB seems to be the winner
 
-### Hosting options on GCP
+# Self Hosting options on GCP
 
 1. TimescaleDB (PostgreSQL extension for timeseries data)
 2. CockroachDB
