@@ -1,2 +1,3 @@
 - Algorithm for hot-or-not game : [Algorithm](https://github.com/dolr-ai/hot-or-not-game-evaluator/wiki/Algorithm)
 - Connecting to the db using auth proxy: [Exemplary connection](https://github.com/dolr-ai/hot-or-not-game-evaluator/wiki/Exemplary-connection-using-AlloyDB-Auth-Proxy)
+- Stored Procedure reference : [Stored Procedures](https://github.com/dolr-ai/hot-or-not-game-evaluator/wiki/Stored-Procedure-Reference)
