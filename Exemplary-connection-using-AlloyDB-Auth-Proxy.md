@@ -1,3 +1,13 @@
+### Connecting to the database using alloydb auth proxy to access the following functions
+- `hot_or_not_evaluator.update_counter`
+- `hot_or_not_evaluator.get_hot_or_not`
+
+### Setup 
+!pip install google-cloud-alloydb-connector
+!pip install pg8000
+!pip install google-auth
+
+```python
 from datetime import datetime
 from google.cloud.alloydb.connector import Connector
 from google.oauth2 import service_account
@@ -55,3 +65,4 @@ try:
 except Exception as e:
     print(f"An error occurred: {e}")
 
+```
