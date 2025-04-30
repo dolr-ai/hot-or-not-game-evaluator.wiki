@@ -3,9 +3,9 @@
 - `hot_or_not_evaluator.get_hot_or_not`
 
 ### Setup 
-!pip install google-cloud-alloydb-connector
-!pip install pg8000
-!pip install google-auth
+- !pip install google-cloud-alloydb-connector
+- !pip install pg8000
+- !pip install google-auth
 
 ```python
 from datetime import datetime
