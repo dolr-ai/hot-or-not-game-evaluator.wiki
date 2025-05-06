@@ -1,3 +1,9 @@
 - Algorithm for hot-or-not game : [Algorithm](https://github.com/dolr-ai/hot-or-not-game-evaluator/wiki/Algorithm)
 - Connecting to the db using auth proxy: [Exemplary connection](https://github.com/dolr-ai/hot-or-not-game-evaluator/wiki/Exemplary-connection-using-AlloyDB-Auth-Proxy)
 - Stored Procedure reference : [Stored Procedures](https://github.com/dolr-ai/hot-or-not-game-evaluator/wiki/Stored-Procedure-Reference)
+
+### Considerations
+
+- The update_counter endpoint registers the user's activity on that video. Generally, the interaction in first session has the highest signal for the user's intent. A user in theory shouldn't be served the same video from one session to another one. Even if it does happen, we should ignore it since the watch percentage would likely go down if the user is served that video again. 
+- update_counter function should be triggered once for a video in the lifetime of the user. We should send the `liked(bool)` and `watch percentage(0-100)` together with update_counter(<video_id>, liked, watch_percentage(0-100)). Sending two events, one for like and one for watch for the same (user, video_id_pair) will falsely update the like CTR and watch_percentage. For example, if a user watches the video 100% and likes it, sending the two events `update_counter(video_id_1, True, NaN)` and `update_counter(video_id_1, False, 100)` would cause the CTR to be 50% which is incorrect. Both the metrics should be sent together -- `update_counter(video_id_1, True, 100)` for the correct updates. 
+- It'd be a good idea for the consumer to store a short-lived (5-mins) cache for the `get_hot_or_not_status` for a particular video_id since it'll be changing in a an interval of 5 minutes. Having a cache for this would reduce the db load significantly. 
