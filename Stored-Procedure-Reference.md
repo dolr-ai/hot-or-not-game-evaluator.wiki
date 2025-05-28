@@ -26,7 +26,7 @@ Called by the frontend server function whenever a user interacts with a video. I
 *   `p_watch_percentage` (NUMERIC): The percentage of the video the user watched during this session (range: 0-100).
 
 
-## 2. `hot_or_not_evaluator.get_hot_or_not`
+## 2. `hot_or_not_evaluator.get_hot_or_not` (**OLD**)
 
 Retrieves the current "Hot or Not" status for a specific video.
 
@@ -50,3 +50,39 @@ Called by the frontend to determine if a specific video should be presented as "
 **Returns:**
 
 *   `BOOLEAN`: `TRUE` if the video is currently considered "hot", `FALSE` if not. Returns `NULL` if the video doesn't have a status entry yet (e.g., it's new or hasn't been processed).
+
+
+
+## 3. `hot_or_not_evaluator.get_hot_or_not_multiple_slots_v2` (**CURRENT**)
+
+Enhanced version that retrieves "Hot or Not" status from multiple time windows.
+
+**Signature:**
+
+```sql
+hot_or_not_evaluator.get_hot_or_not_multiple_slots_v2(
+    p_video_id VARCHAR
+)
+RETURNS BOOLEAN
+```
+
+**Purpose:**
+
+Advanced hot-or-not status retrieval that randomly selects from four different time windows with equal probability, providing more dynamic and temporally-aware results compared to the standard function.
+
+**Parameters:**
+
+*   `p_video_id` (VARCHAR): The unique identifier of the video whose status is being queried.
+
+**Returns:**
+
+*   `BOOLEAN`: `TRUE` if the video is considered "hot" in the randomly selected time window, `FALSE` otherwise. Randomly chooses from:
+    - Current window (0 to -5 minutes)
+    - 5-10 minutes ago window
+    - 10-15 minutes ago window  
+    - 15-20 minutes ago window
+
+**Key Differences from `get_hot_or_not`:**
+- Uses multiple time windows instead of just current status
+- Provides more varied results through temporal randomization. This is a bandaid solutions against the gamers till the time we come up with a better game.
+- Same schema and return type for easy migration 
