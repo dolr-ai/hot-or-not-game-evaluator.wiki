@@ -68,7 +68,7 @@ RETURNS BOOLEAN
 
 **Purpose:**
 
-Advanced hot-or-not status retrieval that randomly selects from four different time windows with equal probability, providing more dynamic and temporally-aware results compared to the standard function.
+hot-or-not status retrieval that randomly selects from four different time windows with equal probability, providing more dynamic and temporally-aware results compared to the standard function.
 
 **Parameters:**
 
@@ -86,3 +86,32 @@ Advanced hot-or-not status retrieval that randomly selects from four different t
 - Uses multiple time windows instead of just current status
 - Provides more varied results through temporal randomization. This is a bandaid solutions against the gamers till the time we come up with a better game.
 - Same schema and return type for easy migration 
+
+
+## 4. `hot_or_not_evaluator.compare_videos_hot_or_not` (**CURRENT**)
+
+Compares two videos based on their scores and returns a hot-or-not result.
+
+**Signature:**
+
+```sql
+hot_or_not_evaluator.compare_videos_hot_or_not(
+    p_current_video_id VARCHAR,
+    p_prev_video_id VARCHAR DEFAULT NULL
+)
+RETURNS BOOLEAN
+```
+
+**Purpose:**
+
+Provides a comparative approach to hot-or-not evaluation by comparing the reference predicted scores of two videos. This enables relative ranking between videos rather than absolute ranking with it's past.
+
+**Parameters:**
+
+*   `p_current_video_id` (VARCHAR): The current video to evaluate (required, cannot be NULL or empty).
+*   `p_prev_video_id` (VARCHAR, optional): The previous video to compare against. If NULL or not provided, returns a random result.
+
+**Returns:**
+
+*   `BOOLEAN`: `TRUE` (hot) if current video's score >= previous video's score, `FALSE` (not) otherwise.
+
