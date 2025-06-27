@@ -55,7 +55,7 @@ Called by the frontend to determine if a specific video should be presented as "
 
 ## 3. `hot_or_not_evaluator.get_hot_or_not_multiple_slots_v2` (**CURRENT**)
 
-Enhanced version that retrieves "Hot or Not" status from multiple time windows.
+Enhanced version that retrieves "Hot or Not" status from multiple time windows with randomized selection.
 
 **Signature:**
 
@@ -68,7 +68,7 @@ RETURNS BOOLEAN
 
 **Purpose:**
 
-hot-or-not status retrieval that randomly selects from four different time windows with equal probability, providing more dynamic and temporally-aware results compared to the standard function.
+Provides hot-or-not status retrieval that randomly selects from four different time windows with equal probability (25% each), offering more dynamic and temporally-aware results compared to the standard function. This approach helps combat gaming behavior by introducing temporal unpredictability.
 
 **Parameters:**
 
@@ -76,16 +76,26 @@ hot-or-not status retrieval that randomly selects from four different time windo
 
 **Returns:**
 
-*   `BOOLEAN`: `TRUE` if the video is considered "hot" in the randomly selected time window, `FALSE` otherwise. Randomly chooses from:
-    - Current window (0 to -5 minutes)
-    - 5-10 minutes ago window
-    - 10-15 minutes ago window  
-    - 15-20 minutes ago window
+*   `BOOLEAN`: `TRUE` if the video is considered "hot" in the randomly selected time window, `FALSE` otherwise. 
+
+**Time Windows (randomly selected with equal probability):**
+1. **Current window** (0 to -5 minutes ago)
+2. **5-10 minutes ago window** 
+3. **10-15 minutes ago window**
+4. **15-20 minutes ago window**
+
+**Behavior:**
+- **Random Window Selection**: Each call randomly chooses one of the four time windows using `floor(random() * 4) + 1`
+- **Missing Data Handling**: If the selected window has no status (NULL), generates a random boolean value and persists it to the database
+- **New Videos**: If no record exists for the video, creates a new record with random boolean values for all four windows
+- **Consistency**: Generated random values are stored in the database to ensure consistent results for subsequent calls until the next calculation cycle
 
 **Key Differences from `get_hot_or_not`:**
 - Uses multiple time windows instead of just current status
-- Provides more varied results through temporal randomization. This is a bandaid solutions against the gamers till the time we come up with a better game.
-- Same schema and return type for easy migration 
+- Provides temporal randomization as a defense against gaming behavior
+- Maintains backward compatibility with same return type
+- Ensures data persistence for consistent user experience
+- Acts as an anti-gaming measure until more sophisticated solutions are implemented 
 
 
 ## 4. `hot_or_not_evaluator.compare_videos_hot_or_not` (**CURRENT**)
@@ -114,4 +124,56 @@ Provides a comparative approach to hot-or-not evaluation by comparing the refere
 **Returns:**
 
 *   `BOOLEAN`: `TRUE` (hot) if current video's score >= previous video's score, `FALSE` (not) otherwise.
+
+
+## 5. `hot_or_not_evaluator.compare_videos_hot_or_not_v2` (**ENHANCED**)
+
+Enhanced version of video comparison that returns detailed results including both video scores.
+
+**Signature:**
+
+```sql
+hot_or_not_evaluator.compare_videos_hot_or_not_v2(
+    p_current_video_id VARCHAR,
+    p_prev_video_id VARCHAR DEFAULT NULL
+)
+RETURNS hot_or_not_evaluator.video_comparison_result
+```
+
+**Return Type:**
+```sql
+TYPE video_comparison_result AS (
+    hot_or_not BOOLEAN,
+    current_video_score NUMERIC,
+    previous_video_score NUMERIC
+)
+```
+
+**Purpose:**
+
+Enhanced comparative approach that not only determines hot-or-not status but also returns the actual scores used in the comparison. This provides transparency and enables more sophisticated frontend logic based on score differences.
+
+**Parameters:**
+
+*   `p_current_video_id` (VARCHAR): The current video to evaluate (required, cannot be NULL or empty).
+*   `p_prev_video_id` (VARCHAR, optional): The previous video to compare against. If NULL, generates a random score for comparison.
+
+**Returns:**
+
+*   `video_comparison_result` containing:
+    - `hot_or_not` (BOOLEAN): `TRUE` (hot) if current score >= previous score, `FALSE` (not) otherwise
+    - `current_video_score` (NUMERIC): The normalized reference_predicted_avg_ds_score for the current video
+    - `previous_video_score` (NUMERIC): The normalized reference_predicted_avg_ds_score for the previous video (or random score if prev_video_id is NULL)
+
+**Key Features:**
+- **Score Transparency**: Returns actual scores used in comparison for frontend analysis
+- **Score Normalization**: Automatically normalizes scores to 0-100 range for consistency
+- **Concurrent Safety**: Uses `INSERT ... ON CONFLICT` with `COALESCE` to handle concurrent requests
+- **Minimal Impact**: Only populates essential columns, leaving others NULL to avoid affecting existing systems
+
+**Key Differences from `compare_videos_hot_or_not`:**
+- Returns structured result with all three values instead of just boolean
+- Provides score transparency
+- Implements score normalization for consistent ranges
+- Robust concurrent handling
 
