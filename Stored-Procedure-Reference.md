@@ -98,7 +98,7 @@ Provides hot-or-not status retrieval that selects from four different time windo
 - Acts as an anti-gaming measure until more sophisticated solutions are implemented 
 
 
-## 4. `hot_or_not_evaluator.compare_videos_hot_or_not` (**CURRENT**)
+## 4. `hot_or_not_evaluator.compare_videos_hot_or_not` 
 
 Compares two videos based on their scores and returns a hot-or-not result.
 
@@ -126,7 +126,7 @@ Provides a comparative approach to hot-or-not evaluation by comparing the refere
 *   `BOOLEAN`: `TRUE` (hot) if current video's score >= previous video's score, `FALSE` (not) otherwise.
 
 
-## 5. `hot_or_not_evaluator.compare_videos_hot_or_not_v2` (**ENHANCED**)
+## 5. `hot_or_not_evaluator.compare_videos_hot_or_not_v2` 
 
 Enhanced version of video comparison that returns detailed results including both video scores.
 
@@ -176,4 +176,55 @@ Enhanced comparative approach that not only determines hot-or-not status but als
 - Provides score transparency
 - Implements score normalization for consistent ranges
 - Robust concurrent handling
+
+
+## 6. `hot_or_not_evaluator.update_counter_v3` (**CURRENT**)
+
+**Signature:**
+
+```sql
+hot_or_not_evaluator.update_counter_v3(
+    p_video_id VARCHAR,
+    p_liked BOOLEAN,
+    p_watch_percentage NUMERIC -- Expecting 0-100
+)
+```
+
+**Purpose:**
+
+New v3 endpoint to give smooth scores
+
+---
+
+## 7. `hot_or_not_evaluator.compare_videos_hot_or_not_v3` (**CURRENT**)
+
+Compares two videos based on their `ds_percentile_score` and returns a hot-or-not decision.
+
+**Signature:**
+
+```sql
+hot_or_not_evaluator.compare_videos_hot_or_not_v3(
+    p_current_video_id VARCHAR,
+    p_prev_video_id VARCHAR
+)
+RETURNS BOOLEAN
+```
+
+**Purpose:**
+
+New v3 endpoint with smooth scores
+
+**Parameters:**
+
+* `p_current_video_id` (VARCHAR): Video being evaluated.
+* `p_prev_video_id` (VARCHAR): Video from the previous round; may be `NULL`.
+
+**Returns:**
+
+* `BOOLEAN`: `TRUE` (hot) if current ≥ previous, `FALSE` (not) otherwise.  
+
+
+
+
+
 
