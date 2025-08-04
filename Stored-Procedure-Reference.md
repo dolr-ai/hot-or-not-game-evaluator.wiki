@@ -207,7 +207,7 @@ hot_or_not_evaluator.compare_videos_hot_or_not_v3(
     p_current_video_id VARCHAR,
     p_prev_video_id VARCHAR
 )
-RETURNS BOOLEAN
+RETURNS hot_or_not_evaluator.video_comparison_result
 ```
 
 **Purpose:**
@@ -221,7 +221,12 @@ New v3 endpoint with smooth scores
 
 **Returns:**
 
-* `BOOLEAN`: `TRUE` (hot) if current ≥ previous, `FALSE` (not) otherwise.  
+* `video_comparison_result` containing:
+  - `hot_or_not` (BOOLEAN): `TRUE` if current ≥ previous (or ≥50th percentile on first round), `FALSE` otherwise
+  - `current_video_score` (NUMERIC): Percentile score of current video
+  - `previous_video_score` (NUMERIC): Percentile score of previous video, or `NULL` when not applicable  
+
+
 
 
 
